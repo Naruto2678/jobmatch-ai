@@ -56,11 +56,8 @@ Embeddings clearly beat BM25 on paraphrased queries. Equal-weight rank fusion di
 
 ## Deploy
 Runs locally. Hosting it publicly is a possible next step.
-`GEMINI_API_KEY` as a Space secret and `AUTO_INGEST_CSV=data/sample_jobs.csv` (or commit a real CSV). Render/Railway work
-too, but small free tiers (512 MB) may be too small for PyTorch; use `EMBEDDER=hash` there only for a demo of the plumbing.
-SQLite on most free hosts is ephemeral, so the index is rebuilt from `AUTO_INGEST_CSV` on restart (chat memory is lost too).
 
-## Design decisions (be ready to explain these)
+## Design decisions 
 - **Hybrid search + RRF:** BM25 is great at exact terms (skills, tool names); embeddings handle paraphrase. RRF fuses by *rank*,
   so no score normalisation is needed.
 - **Evals with weak labels:** relevance is defined by title/text/location rules in `data/eval_queries.json`. This is quick but
@@ -75,7 +72,7 @@ SQLite on most free hosts is ephemeral, so the index is rebuilt from `AUTO_INGES
   the resume doesn't list.
 - **LLM behind an interface:** the agent is tested with a scripted fake model, so tests are deterministic and free.
 
-## Known limitations (also good to say in interviews)
+## Known limitations 
 - The Gemini calls and the sentence-transformers/cross-encoder paths were not run in the environment where this was written
   (no network access to those services); the rest is covered by tests. Your first run of steps 3-6 is the real integration test.
 - Resume text is sent to Gemini. Putting your own PrivGate in front of it is a natural extension.
