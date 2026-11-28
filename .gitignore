@@ -1,0 +1,7 @@
+.env
+data/jobmatch.db
+data/eval_results.json
+__pycache__/
+.pytest_cache/
+*.pyc
+data/LinkedIn_RDB_three.csv
