@@ -43,6 +43,17 @@ switching datasets or embedders.
 9. Break it on purpose: wrong API key → chat returns a clear 502; stop the key → 503; upload a non-PDF to the resume tab → 422.
 10. Check /health returns {"status":"ok"}
 
+## Results (real data)
+Evaluated on 6,328 US job postings (a public LinkedIn jobs CSV from Kaggle), 17 paraphrased queries, all-MiniLM-L6-v2 embeddings, k=10.
+
+| Method | Precision@10 | MRR | nDCG@10 |
+|---|---|---|---|
+| keyword (BM25) | 0.476 | 0.637 | 0.486 |
+| semantic (embeddings) | 0.629 | 0.865 | 0.665 |
+| hybrid (BM25 + embeddings, RRF) | 0.612 | 0.762 | 0.614 |
+
+Embeddings clearly beat BM25 on paraphrased queries. Equal-weight rank fusion did not beat embeddings alone here. Caveats: 17 queries, one dataset, rule-based relevance labels, and the jobs are US-based and general.
+
 ## Deploy
 Runs locally. Hosting it publicly is a possible next step.
 `GEMINI_API_KEY` as a Space secret and `AUTO_INGEST_CSV=data/sample_jobs.csv` (or commit a real CSV). Render/Railway work
